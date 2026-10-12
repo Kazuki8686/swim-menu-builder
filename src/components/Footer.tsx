@@ -37,13 +37,13 @@ export default function Footer() {
                   return <div className="ms-[80px] ps-[30px] w-full flex">
                     <span className="w-[100px]">{`${m.items[0].distance}×${m.items[0].count}×${m.items[0].sets}`}</span>
                     <span>{m.items[0].details} {m.items[0].sets > 1 && `(セット間 : ${m.items[0].setRest}')`}</span>
-                    <span className="ms-auto w-[180px]">{`[${m.items[0].cycle.min}:${m.items[0].cycle.sec}]`}</span>
+                    <span className="ms-auto w-[180px]">{`[${String(m.items[0].cycle.min).padStart(2, "0")}:${String(m.items[0].cycle.sec).padStart(2, "0")}]`}</span>
                   </div>
                 case "Cycle":
                   return <div className="ms-[80px] ps-[30px] w-full flex">
                     <span className="w-[100px]">{`${m.items[0].distance}×${m.items[0].count}×${m.items[0].sets}`}</span>
                     <span>{m.items[0].details} {m.items[0].sets > 1 && `(セット間 : ${m.items[0].setRest}')`}</span>
-                    <span className="ms-auto w-[180px]">{`[${m.items.map(i => `${i.cycle.min}:${i.cycle.sec}`).join(" / ")}]`}</span>
+                    <span className="ms-auto w-[180px]">{`[${m.items.map(i => `${String(i.cycle.min).padStart(2, "0")}:${String(i.cycle.sec).padStart(2, "0")}`).join(" / ")}]`}</span>
                   </div>
                 case "All":
                   return <div className="ms-[80px] w-full">
@@ -51,8 +51,8 @@ export default function Footer() {
                       <div className="w-full flex">
                         <span className="w-[30px]">{i.cource} : </span>
                         <span className="w-[100px]">{`${i.distance}×${i.count}×${i.sets}`}</span>
-                        <span>{m.items[0].details} {i.sets > 1 && `(セット間 : ${i.setRest}')`}</span>
-                        <span className="ms-auto w-[180px]">{`[${i.cycle.min}:${i.cycle.sec}]`}</span>
+                        <span>{i.details} {i.sets > 1 && `(セット間 : ${i.setRest}')`}</span>
+                        <span className="ms-auto w-[180px]">{`[${String(i.cycle.min).padStart(2, "0")}:${String(i.cycle.sec).padStart(2, "0")}]`}</span>
                       </div>
                     ))}
                   </div>
