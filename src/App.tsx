@@ -1,6 +1,5 @@
 import Footer from "./components/Footer";
 import Header from "./components/Header";
-import JsonImporter from "./components/JsonImporter";
 import MenuList from "./components/MenuList";
 
 export default function App() {
@@ -13,9 +12,6 @@ export default function App() {
 
         {/* 3. メニューリスト */}
         <MenuList />
-
-        {/* 4. JSONでインポート */}
-        <JsonImporter />
 
         {/* 5. クリップボード・アクションエリア */}
         <Footer />

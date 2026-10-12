@@ -10,3 +10,7 @@ export const BLOCK_STYLES: BlockStyles[] = [
   { name: 'Rest', color: 'bg-zinc-600 text-white' },
   { name: 'Down', color: 'bg-indigo-500 text-white' },
 ];
+
+export const CourceNameList = [
+  "A", "B", "C", "D", "E",
+];

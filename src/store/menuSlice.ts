@@ -1,11 +1,11 @@
 import { createSlice, type PayloadAction } from "@reduxjs/toolkit";
-import type { EditItemField, MenuType, Menu, Cycle } from "../types";
+import type { EditItemField, MenuType, Menu, Cycle, Difference } from "../types";
 import type { RootState } from ".";
-import { padRightWidth } from "../utils/string";
+import { CourceNameList } from "../constants";
 
-const initialState: { value: Menu[]; totalMinutesDifference: number } = {
+const initialState: { value: Menu[], cources: string[] } = {
   value: [],
-  totalMinutesDifference: 0,
+  cources: ["A", "B", "C"],
 };
 
 // Slice
@@ -14,23 +14,38 @@ export const menuSlice = createSlice({
   initialState,
   reducers: {
     // Menu
-    importMenu: (_, action: PayloadAction<{ value: Menu[]; totalMinutesDifference: number }>) => {
+    importMenu: (_, action: PayloadAction<{ value: Menu[], cources: string[] }>) => {
       return action.payload;
+    },
+
+    // Cource
+    addCource: (state) => {
+      if (state.cources.length < 5) {
+        state.cources = [...state.cources, CourceNameList[state.cources.length]];
+      }
+    },
+    deleteCource: (state) => {
+      if (state.cources.length > 1) {
+        state.cources.pop();
+      }
     },
 
     // Block
     addBlock: (state, action: PayloadAction<MenuType>) => {
+      const type = action.payload;
       state.value = [...state.value, {
         id: Date.now().toString(),
-        type: action.payload,
-        items: [],
-      }];
-    },
-    addRestBlock: (state) => {
-      state.value = [...state.value, {
-        id: Date.now().toString(),
-        type: "Rest",
-        items: [{ id: Date.now().toString(), distance: 0, count: 1, sets: 1, details: "", cycles: [{ min: 0, sec: 0 }] }],
+        type: type,
+        items: state.cources.map((c) => ({
+          cource: c,
+          distance: 0,
+          count: type === "Rest" ? 1 : 0,
+          sets: type === "Rest" ? 1 : 0,
+          details: "",
+          cycle: { min: 0, sec: 0 },
+          setRest: 0,
+        })),
+        difference: "Same",
       }];
     },
     removeBlock: (state, action: PayloadAction<string>) => {
@@ -44,60 +59,50 @@ export const menuSlice = createSlice({
     },
 
     // Item
-    addItem: (state, action: PayloadAction<string>) => {
-      const block = state.value.find(i => i.id === action.payload);
-      if (block) {
-        block.items = [...block.items, {
-          id: Date.now().toString(),
-          distance: 0, count: 0, sets: 0, details: "", cycles: [{ min: 0, sec: 0 }],
-        }];
+    editItem: (state, action: PayloadAction<{ blockId: string, cource: string, field: EditItemField; value: number | string }>) => {
+      const { blockId, cource, field, value } = action.payload;
+      const block = state.value.find(t => t.id === blockId);
+      if (!block) return;
+      if (block.difference === "Same" || block.difference === "Cycle") {
+        block.items.map(i => {
+          (i[field] as number | string) = value;
+        });
+        return;
+      }
+
+      const target = block.items.find(i => i.cource === cource);
+      if (target) {
+        (target[field] as number | string) = value;
       }
     },
-    removeItem: (state, action: PayloadAction<{ blockId: string; itemId: string }>) => {
-      const { blockId, itemId } = action.payload;
-      const block = state.value.find(i => i.id === blockId) || { id: "", type: "Rest", items: [] };
-      const item = block.items.find(i => i.id === itemId);
-      if (item) {
-        block.items = block.items.filter(i => i.id !== itemId);
-      }
-    },
-    editItem: (state, action: PayloadAction<{ blockId: string; itemId: string; field: EditItemField; value: number | string }>) => {
-      const { blockId, itemId, field, value } = action.payload;
-      const block = state.value.find(i => i.id === blockId) || { id: "", type: "Rest", items: [] };
-      const item = block.items.find(i => i.id === itemId);
-      if (item) {
-        (item[field] as number | string) = value;
+
+    // Difference
+    editDifference: (state, action: PayloadAction<{ blockId: string; difference: Difference }>) => {
+      const { blockId, difference } = action.payload;
+      const target = state.value.find(t => t.id === blockId);
+      if (target) {
+        target.difference = difference;
+
+        const item = target.items[0];
+        target.items = state.cources.map(c => ({ ...item, cource: c }));
       }
     },
 
     // Cycle
-    addCycle: (state, action: PayloadAction<{ blockId: string; itemId: string }>) => {
-      const { blockId, itemId } = action.payload;
-      const block = state.value.find(i => i.id === blockId) || { id: "", type: "Rest", items: [] };
-      const item = block.items.find(i => i.id === itemId);
-      if (item) {
-        item.cycles = [...item.cycles, { min: 0, sec: 0 }];
+    editCycle: (state, action: PayloadAction<{ blockId: string; cource: string; cycle: Cycle }>) => {
+      const { blockId, cource, cycle } = action.payload;
+      const block = state.value.find(t => t.id === blockId)
+      if (!block) return;
+      if (block.difference === "Same") {
+        block.items.map(i => {
+          i.cycle = cycle;
+        })
+        return;
       }
-    },
-    removeCycle: (state, action: PayloadAction<{ blockId: string, itemId: string; }>) => {
-      const { blockId, itemId } = action.payload;
-      const block = state.value.find(i => i.id === blockId) || { id: "", type: "Rest", items: [] };
-      const item = block.items.find(i => i.id === itemId);
-      if (item && item.cycles.length - 1 !== 0) {
-        item.cycles.splice(item.cycles.length - 1, 1);
+      const target = block.items.find(i => i.cource === cource);
+      if (target) {
+        target.cycle = cycle;
       }
-    },
-    editCycle: (state, action: PayloadAction<{ blockId: string; itemId: string; index: number; cycle: Cycle }>) => {
-      const { blockId, itemId, index, cycle } = action.payload;
-      const block = state.value.find(i => i.id === blockId) || { id: "", type: "Rest", items: [] };
-      const item = block.items.find(i => i.id === itemId);
-      if (item) {
-        item.cycles[index] = cycle;
-      }
-    },
-
-    addTotalMinutesDifference: (state, action: PayloadAction<number>) => {
-      state.totalMinutesDifference = action.payload;
     },
   },
 });
@@ -105,20 +110,18 @@ export const menuSlice = createSlice({
 export const {
   importMenu,
 
+  addCource,
+  deleteCource,
+
   addBlock,
-  addRestBlock,
   removeBlock,
   moveBlock,
 
-  addItem,
-  removeItem,
+  editDifference,
+
   editItem,
 
-  addCycle,
-  removeCycle,
   editCycle,
-
-  addTotalMinutesDifference,
 } = menuSlice.actions;
 export default menuSlice.reducer;
 
@@ -126,53 +129,34 @@ export default menuSlice.reducer;
 export const menuSelector = (state: RootState) => state.menu;
 
 export const totalDistanceSelector = (state: RootState) => {
+  if (state.menu.cources.length <= 0) {
+    return 0;
+  }
+
   let totalDistance: number = 0;
   state.menu.value.forEach(m => {
-    m.items.forEach(i => {
-      totalDistance += i.distance * i.count * i.sets;
-    });
-  });
+    const { distance, count, sets } = m.items[0];
+    totalDistance += distance * count * sets;
+  })
 
   return totalDistance;
 };
 
 export const totalMinutesSelector = (state: RootState) => {
-  let totalMinutes: number = 0;
-  let totalSeconds: number = 0;
+  if (state.menu.cources.length <= 0) {
+    return 0;
+  }
+
+  let totalMinutes = 0;
+  let totalSeconds = 0;
+
   state.menu.value.forEach(m => {
-    m.items.forEach(i => {
-      totalMinutes += i.cycles[0].min * i.count * i.sets;
-      totalSeconds += i.cycles[0].sec * i.count * i.sets;
-    });
+    const { count, sets, cycle, setRest } = m.items[0];
+
+    totalMinutes += cycle.min * count * sets + setRest * (sets - 1);
+    totalSeconds += cycle.sec * count * sets;
   });
-  totalMinutes += state.menu.totalMinutesDifference
 
   return Math.floor(totalMinutes + (totalSeconds / 60));
 }
-
-export const FormattedTextSelector = (state: RootState) => {
-  const menu = state.menu.value;
-  const totalDistance = totalDistanceSelector(state);
-  const totalMinutes = totalMinutesSelector(state);
-
-  const menuStr = menu.map(m => {
-    if (m.type === "Rest") return `[Rest ${m.items[0].cycles[0].min}:00]`;
-
-    const blockStr = m.items.map(i => {
-      const cyclesStr = i.cycles.map(c => {
-        const minStr = String(c.min).padStart(2, "0");
-        const secStr = String(c.sec).padStart(2, "0");
-        return `${minStr}:${secStr}`;
-      }).join(" / ");
-      const distanceStr = String(`${i.distance}×${i.count}×${i.sets}`).padEnd(15, "  ");
-      const detailStr = padRightWidth(i.details === "" ? "-" : i.details, 30);
-
-      return `  ${distanceStr} : ${detailStr}  [ ${cyclesStr} ]`;
-    }).join("\n");
-
-    return `${m.type}\n${blockStr}`;
-  }).join("\n");
-
-  return `${menuStr}\n${"-".repeat(62)}\n総距離:${totalDistance}m  予定時間:${totalMinutes}分`;
-};
 
