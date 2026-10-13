@@ -1,5 +1,5 @@
 import { useAppSelector } from "../store";
-import { menuSelector } from "../store/menuSlice";
+import { menuSelector, totalDistanceSelector, totalMinutesSelector } from "../store/menuSlice";
 import type { Menu } from "../types";
 
 const sortMenu = (menu: Menu[]): Menu[][] => {
@@ -22,9 +22,11 @@ const sortMenu = (menu: Menu[]): Menu[][] => {
 export default function Footer() {
   const { value: menu } = useAppSelector(menuSelector);
   const sorted = sortMenu(menu);
+  const totalDistance = useAppSelector(totalDistanceSelector);
+  const totalMinutes = useAppSelector(totalMinutesSelector);
 
   return (
-    <footer className="bg-white p-6 rounded-2xl shadow-sm border border-slate-200/80 space-y-4 flex flex-col">
+    <footer className="bg-white p-6 rounded-2xl shadow-sm border border-slate-200/80 space-y-4 flex flex-col mb-[100px]">
       <p className="font-bold text-slate-400 text-xs">プレービュー</p>
       <div className="flex flex-col px-[100px] text-sm me-auto">
         {sorted.map(l => (
@@ -60,7 +62,12 @@ export default function Footer() {
             })}
           </div>
         ))}
+        <hr className="border-slate-700 my-4" />
+        <div className="ms-[80px] ps-[30px] w-full flex">
+          <span>{totalDistance}m</span>
+          <span className="ms-auto w-[180px]">{totalMinutes}分</span>
+        </div>
       </div>
-    </footer>
+    </footer >
   );
 }
