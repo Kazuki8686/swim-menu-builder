@@ -28,33 +28,33 @@ export default function Footer() {
   return (
     <footer className="bg-white p-6 rounded-2xl shadow-sm border border-slate-200/80 space-y-4 flex flex-col mb-[100px]">
       <p className="font-bold text-slate-400 text-xs">プレービュー</p>
-      <div className="flex flex-col px-2 sm:px-8 md:px-[100px] text-xs sm:text-sm w-full overflow-x-auto">
-        {sorted.map(l => (
-          <div className=" flex flex-col gap-2">
-            <span>{l[0].type}</span>
+      <div className="flex flex-col px-1 sm:px-8 md:px-[100px] text-xs sm:text-sm w-full">
+        {sorted.map((l, idx) => (
+          <div key={idx} className="flex flex-col gap-1.5 mb-2">
+            <span className="font-bold text-slate-700">{l[0].type}</span>
             {l.map(m => {
-              if (m.type === "Rest") return <span className="ms-4">{`[Rest ${m.items[0].cycle.min}']`}</span>;
+              if (m.type === "Rest") return <span key={m.id} className="ms-3 sm:ms-4">{`[Rest ${m.items[0].cycle.min}']`}</span>;;
               switch (m.difference) {
                 case "Same":
-                  return <div className="ms-[80px] ps-[30px] w-full flex">
-                    <span className="w-[100px]">{`${m.items[0].distance}×${m.items[0].count}×${m.items[0].sets}`}</span>
-                    <span>{m.items[0].details} {m.items[0].sets > 1 && `(セット間 : ${m.items[0].setRest}')`}</span>
-                    <span className="ms-auto w-[180px]">{`[${String(m.items[0].cycle.min).padStart(2, "0")}:${String(m.items[0].cycle.sec).padStart(2, "0")}]`}</span>
+                  return <div key={m.id} className="ms-3 sm:ms-12 md:ms-[80px] sm:ps-[30px] flex items-baseline gap-2">
+                    <span className="w-[72px] sm:w-[100px] shrink-0">{`${m.items[0].distance}×${m.items[0].count}×${m.items[0].sets}`}</span>
+                    <span className="flex-1 min-w-0 break-words">{m.items[0].details} {m.items[0].sets > 1 && `(セット間 : ${m.items[0].setRest}')`}</span>
+                    <span className="ms-auto shrink-0 sm:w-[180px] text-right sm:text-left font-mono">{`[${String(m.items[0].cycle.min).padStart(2, "0")}:${String(m.items[0].cycle.sec).padStart(2, "0")}]`}</span>
                   </div>
                 case "Cycle":
-                  return <div className="ms-[80px] ps-[30px] w-full flex">
-                    <span className="w-[100px]">{`${m.items[0].distance}×${m.items[0].count}×${m.items[0].sets}`}</span>
-                    <span>{m.items[0].details} {m.items[0].sets > 1 && `(セット間 : ${m.items[0].setRest}')`}</span>
-                    <span className="ms-auto w-[180px]">{`[${m.items.map(i => `${String(i.cycle.min).padStart(2, "0")}:${String(i.cycle.sec).padStart(2, "0")}`).join(" / ")}]`}</span>
+                  return <div key={m.id} className="ms-3 sm:ms-12 md:ms-[80px] sm:ps-[30px] flex items-baseline gap-2">
+                    <span className="w-[72px] sm:w-[100px] shrink-0">{`${m.items[0].distance}×${m.items[0].count}×${m.items[0].sets}`}</span>
+                    <span className="flex-1 min-w-0 break-words">{m.items[0].details} {m.items[0].sets > 1 && `(セット間 : ${m.items[0].setRest}')`}</span>
+                    <span className="ms-auto shrink-0 sm:w-[180px] text-right sm:text-left font-mono">{`[${m.items.map(i => `${String(i.cycle.min).padStart(2, "0")}:${String(i.cycle.sec).padStart(2, "0")}`).join(" / ")}]`}</span>
                   </div>
                 case "All":
-                  return <div className="ms-[80px] w-full">
+                  return <div key={m.id} className="ms-3 sm:ms-12 md:ms-[80px] flex flex-col gap-1">
                     {m.items.map(i => (
-                      <div className="w-full flex">
-                        <span className="w-[30px]">{i.cource} : </span>
-                        <span className="w-[100px]">{`${i.distance}×${i.count}×${i.sets}`}</span>
-                        <span>{i.details} {i.sets > 1 && `(セット間 : ${i.setRest}')`}</span>
-                        <span className="ms-auto w-[180px]">{`[${String(i.cycle.min).padStart(2, "0")}:${String(i.cycle.sec).padStart(2, "0")}]`}</span>
+                      <div key={i.cource} className="flex items-baseline gap-1.5 sm:gap-2">
+                        <span className="w-[24px] sm:w-[30px] shrink-0">{i.cource} : </span>
+                        <span className="w-[72px] sm:w-[100px] shrink-0">{`${i.distance}×${i.count}×${i.sets}`}</span>
+                        <span className="flex-1 min-w-0 break-words">{i.details} {i.sets > 1 && `(セット間 : ${i.setRest}')`}</span>
+                        <span className="ms-auto shrink-0 sm:w-[180px] text-right sm:text-left font-mono">{`[${String(i.cycle.min).padStart(2, "0")}:${String(i.cycle.sec).padStart(2, "0")}]`}</span>
                       </div>
                     ))}
                   </div>
@@ -63,9 +63,9 @@ export default function Footer() {
           </div>
         ))}
         <hr className="border-slate-700 my-4" />
-        <div className="ms-[80px] ps-[30px] w-full flex">
+        <div className="ms-3 sm:ms-12 md:ms-[80px] sm:ps-[30px] flex items-center">
           <span>{totalDistance}m</span>
-          <span className="ms-auto w-[180px]">{totalMinutes}分</span>
+          <span className="ms-auto sm:w-[180px] text-right sm:text-left">{totalMinutes}分</span>
         </div>
       </div>
     </footer >

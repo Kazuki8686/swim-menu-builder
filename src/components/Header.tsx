@@ -69,7 +69,7 @@ export default function Header() {
 
         <div className="flex items-center gap-4">
           {/* 総距離/時間表示 */}
-          <div className="flex items-center gap-4 bg-slate-50 px-5 py-3 rounded-xl border border-slate-200">
+          <div className="flex items-center gap-3 sm:gap-4 bg-slate-50 px-3.5 sm:px-5 py-2.5 sm:py-3 rounded-xl border border-slate-200">
             <div className="text-right">
               <span className="text-[10px] uppercase font-bold text-slate-400 block tracking-wider">総距離</span>
               <span className="text-2xl font-black text-blue-600 leading-none">{totalDistance}</span>
@@ -77,7 +77,7 @@ export default function Header() {
             </div>
             <div className="h-8 w-[1px] bg-slate-200"></div>
             <div className="text-right">
-              <span className="text-[10px] uppercase font-bold text-slate-400 block tracking-wider">予想時間</span>
+              <span className="text-[10px] uppercase font-bold text-slate-400 block tracking-wider whitespace-nowrap">予想時間</span>
               <span className="text-2xl font-black text-blue-600 leading-none">{totalMinutes}</span>
               <span className="text-xs font-semibold text-slate-500 ml-0.5">分</span>
             </div>
@@ -87,7 +87,7 @@ export default function Header() {
           <button
             type="button"
             onClick={() => setIsOpen(!isOpen)}
-            className="p-3 bg-slate-100 hover:bg-slate-200 active:scale-95 text-slate-700 text-xs font-bold rounded-xl transition-all border border-slate-200 flex items-center gap-1.5"
+            className="p-3 bg-slate-100 hover:bg-slate-200 active:scale-95 text-slate-700 text-xs font-bold rounded-xl transition-all border border-slate-200 flex items-center gap-1.5 whitespace-nowrap shrink-0"
           >
             <span>{isOpen ? '▲ 閉じる' : '▼ メニュー設定'}</span>
           </button>
