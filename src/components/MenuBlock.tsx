@@ -78,20 +78,35 @@ export default function MenuBlock({ menu, isFirst, isLast, index }: { menu: Menu
           {menu.type}
         </span>
 
-        <div className="flex gap-2">
-          <span>コースごとの変更 : </span>
+        <div className="flex flex-wrap items-center gap-1.5 sm:gap-2 flex-1 min-w-0">
+          <span className="text-xs text-slate-500 font-semibold">コースごとの変更 :</span>
           <button
-            className={`text-sm text-slate-500 py-2 px-4 rounded-xl border-0 text-xs font-bold ${menu.difference === 'Same' ? 'bg-slate-500 text-white' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'} cursor-pointer`}
+            className={`py-1.5 px-3 rounded-xl text-xs font-bold ${menu.difference === "Same"
+              ? "bg-slate-600 text-white"
+              : "bg-slate-100 text-slate-700 hover:bg-slate-200"
+              } cursor-pointer`}
             onClick={() => changeDifferenceType("Same")}
-          >揃える</button>
+          >
+            揃える
+          </button>
           <button
-            className={`text-sm text-slate-500 py-2 px-4 rounded-xl border-0 text-xs font-bold ${menu.difference === 'Cycle' ? 'bg-slate-500 text-white' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'} cursor-pointer`}
+            className={`py-1.5 px-3 rounded-xl text-xs font-bold ${menu.difference === "Cycle"
+              ? "bg-slate-600 text-white"
+              : "bg-slate-100 text-slate-700 hover:bg-slate-200"
+              } cursor-pointer`}
             onClick={() => changeDifferenceType("Cycle")}
-          >タイムのみ</button>
+          >
+            タイムのみ
+          </button>
           <button
-            className={`text-sm text-slate-500 py-2 px-4 rounded-xl border-0 text-xs font-bold ${menu.difference === 'All' ? 'bg-slate-500 text-white' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'} cursor-pointer`}
+            className={`py-1.5 px-3 rounded-xl text-xs font-bold ${menu.difference === "All"
+              ? "bg-slate-600 text-white"
+              : "bg-slate-100 text-slate-700 hover:bg-slate-200"
+              } cursor-pointer`}
             onClick={() => changeDifferenceType("All")}
-          >全て</button>
+          >
+            全て
+          </button>
         </div>
 
         <button

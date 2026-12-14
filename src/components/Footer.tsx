@@ -28,7 +28,7 @@ export default function Footer() {
   return (
     <footer className="bg-white p-6 rounded-2xl shadow-sm border border-slate-200/80 space-y-4 flex flex-col mb-[100px]">
       <p className="font-bold text-slate-400 text-xs">プレービュー</p>
-      <div className="flex flex-col px-[100px] text-sm me-auto">
+      <div className="flex flex-col px-2 sm:px-8 md:px-[100px] text-xs sm:text-sm w-full overflow-x-auto">
         {sorted.map(l => (
           <div className=" flex flex-col gap-2">
             <span>{l[0].type}</span>
