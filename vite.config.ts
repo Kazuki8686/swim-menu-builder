@@ -5,6 +5,7 @@ import tailwindcss from "@tailwindcss/vite"
 
 // https://vite.dev/config/
 export default defineConfig({
+  base: "/swim-menu-builder/",
   plugins: [
     react(),
     babel({ presets: [reactCompilerPreset()] }),
